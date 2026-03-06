@@ -1,0 +1,64 @@
+{
+  "name": "serial-mcp-monitor",
+  "type": "module",
+  "main": "./out/extension.js",
+  "displayName": "Serial MCP Monitor",
+  "description": "Provides a serial terminal and MCP server for agentic hardware debugging",
+  "version": "0.0.1",
+  "publisher": "dein-name",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "serial-mcp-monitor.openMonitor",
+        "title": "Serial MCP: Open Monitor"
+      }
+    ],
+    "configuration": {
+      "title": "Serial MCP Monitor",
+      "properties": {
+        "serial-mcp-monitor.defaultPort": {
+          "type": "string",
+          "default": "/dev/ttyUSB0",
+          "description": "Standardmäßiger serieller Port"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "npm run test:unit",
+    "test:unit": "mocha --ui tdd --timeout 10000 out/test/unit.test.js",
+    "test:serial": "mocha --ui tdd --timeout 5000 out/test/serial.test.js",
+    "test:vscode": "vscode-test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "serialport": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/serialport": "^8.0.5",
+    "@types/vscode": "^1.109.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.3",
+    "mocha": "^11.7.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  }
+}
